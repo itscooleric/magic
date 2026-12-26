@@ -1,0 +1,63 @@
+/* Synthwave uses the palette and landscape in style.css and index.html. */
+[data-theme="tokyo"] {
+  --page: #090f21; --halo: #23396e; --case: #182441; --panel: #101a32;
+  --ink: #f0f5ff; --muted: #afbfdf; --edge: #344b75;
+  --key: #283958; --utility: #384d77; --op: #424e94;
+  --operator-ink: #eff1ff; --accent: #9abaff; --equal: #64caff; --equal-ink: #071e41;
+  --screen: #0b1431; --screen-ink: #f3f8ff; --horizon: #354b9a;
+  --sun: #b9efff; --pink: #78aaff; --ridge: #566cd2; --line: #80c9ff;
+}
+
+[data-theme="winter"] {
+  color-scheme: light;
+  --page: #eaf4fc; --halo: #c1e3f6; --case: #dfedf7; --panel: #f5fbff;
+  --ink: #102e50; --muted: #455f7b; --edge: #aac6db;
+  --key: #fff; --utility: #cce4f7; --op: #98ceed;
+  --operator-ink: #0d395d; --accent: #08598d; --equal: #1463ae; --equal-ink: #fff;
+  --screen: #0d304e; --screen-ink: #f9fdff; --horizon: #2a6587;
+  --sun: #fff; --pink: #98e5ff; --ridge: #6aa5c5; --line: #d2f5ff;
+}
+
+[data-theme="winter"] .instrument {
+  box-shadow: inset 0 1px #fff, 0 28px 64px #294d7626, 0 5px 10px #294d7612;
+}
+[data-theme="winter"] .keys button:where(:not(.pending, .pressed, :active)) {
+  box-shadow: inset 0 1px #ffffff70, 0 3px 0 #325c8040, 0 5px 6px #325c8014;
+}
+[data-theme="winter"] .keys button:hover { filter: brightness(.95) }
+@media (max-width: 355px) {
+  [data-theme="winter"] select { max-width: 162px }
+}
+
+/* Reuse the screen's stars, disc and water. The original paths are the fallback. */
+:is([data-theme="tokyo"], [data-theme="winter"]) .landscape {
+  mask-image: linear-gradient(to right, black 20%, transparent 50%);
+}
+:is([data-theme="tokyo"], [data-theme="winter"]) .readout {
+  text-shadow: 0 0 2px var(--screen), 0 1px 6px var(--screen);
+}
+:is([data-theme="tokyo"], [data-theme="winter"]) .landscape > circle {
+  mask: none; cy: 49px; r: 26px;
+}
+:is([data-theme="tokyo"], [data-theme="winter"]) .landscape > path:last-child {
+  d: path("M0 92H240M51 96h53m26 0h12M19 99h9m35 0h24m24 0h12M43 103h16m7 0h30M7 108h30m14 0h26m7 0h21m35 0h18M71 114h18m16 0h10M29 122h12m18 0h11m9 0h19M49 131h13m8 0h11");
+  opacity: .4;
+}
+
+/* Tokyo Night — two rows of towers and scattered lit windows. */
+[data-theme="tokyo"] .landscape > path:first-of-type {
+  d: path("M0 54h14v12h13V44h12v14h12v14h15v-7h8v10h11V54h14v14h13V46h12v15h8v-8h18v22h19V62h16v9h21v21H0Z");
+}
+[data-theme="tokyo"] .landscape > path[stroke]:not(:last-child) {
+  d: path("M-2 74H11V49h4v-5h4v-9h1v9h4v5h3v26h10V61h19v20h9v-9h13v8h12v-9h9V53h3v-9h3V24h1v20h3v9h3v28h8V68h19v9h13V64h13v15h24v13H-2Z M14 54h4m3 0h3m-10 5h4m3 5h3M40 66h5m4 0h4m-13 5h5m-5 6h5m4 0h4M68 76h7m-7 6h3M101 57h9m-9 4h9m-7 6h2m1 6h2M123 73h5m4 5h4m-13 6h5M155 69h7m-7 6h3");
+  stroke-width: 1px;
+}
+
+/* Winter Is Coming — snow above the treeline. */
+[data-theme="winter"] .landscape > path:first-of-type {
+  d: path("M0 62 25 49 38 58 58 32 78 56 88 51 115 74 145 50 204 92H0Z");
+}
+[data-theme="winter"] .landscape > path[stroke]:not(:last-child) {
+  d: path("M-2 60 19 70 31 64 56 79 76 70 113 34 141 68 153 62 184 83 199 75 236 92H-2Z M91 56 101 53 105 57 113 47 118 54 123 51 132 57");
+  stroke-width: 1.5px;
+}

@@ -1,0 +1,105 @@
+/* The base palette is Synthwave. Theme overrides live in themes.css. */
+:root {
+  color-scheme: dark;
+  --page: #100d1d; --halo: #402067; --case: #221b35; --panel: #191328;
+  --ink: #fcf8ff; --muted: #bcb2d1; --edge: #493b62;
+  --key: #382e52; --utility: #4a3b69; --op: #523685;
+  --operator-ink: #f3ddff; --accent: #ddadff; --equal: #ffa2cf; --equal-ink: #351537;
+  --screen: #16112a; --screen-ink: #fff8ff; --horizon: #612a85;
+  --sun: #ffcc73; --pink: #ff4daa; --ridge: #7840b7; --line: #cc6ff3;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100svh; display: grid; place-items: center;
+  padding: 32px 20px; color: var(--ink); background:
+    radial-gradient(ellipse at 26% 15%,var(--halo),transparent 57%),
+    radial-gradient(ellipse at 90% 90%,color-mix(in srgb,var(--halo) 65%,transparent),transparent 55%),var(--page);
+  font: 16px/1.4 system-ui,sans-serif;
+}
+main { width: min(100%, 836px); min-width: 0 }
+header, h1, h2, .bar, .theme { display: flex; align-items: center; margin: 0 }
+header, .bar { justify-content: space-between }
+header { margin: 0 4px 22px }
+h1 { font-size: 26px; letter-spacing: -1.1px; font-weight: 690; gap: 9px }
+h1 svg { width: 33px; color: var(--equal) }
+h1 span { color: var(--muted); font-size: 11px; font-weight: 630; letter-spacing: .18em; text-transform: uppercase; margin: 7px 0 0 4px }
+button, select { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+svg:not(h1 svg,.landscape) { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round }
+.theme { position: relative; border-radius: 12px; background: var(--panel); box-shadow: 0 0 0 1px var(--edge) }
+.theme i { position: absolute; left: 13px; width: 19px; height: 19px; background: linear-gradient(135deg,var(--sun) 0 33%,var(--pink) 33% 66%,var(--ridge) 66%); border-radius: 50%; pointer-events: none }
+select { font-size: 14px; font-weight: 550; padding: 0 34px 0 42px; height: 42px; appearance: none; border-radius: inherit; field-sizing: content }
+option { background: var(--panel); color: var(--ink) }
+.theme svg { position: absolute; right: 12px; max-width: 14px; pointer-events: none }
+.instrument {
+  display: grid; grid-template-columns: 1.22fr 1fr; gap: 24px;
+  padding: 24px; background: var(--case); border: 1px solid var(--edge); border-radius: 32px;
+  box-shadow: inset 0 1px #ffffff0d,0 28px 64px #08031f42,0 5px 10px #08031f25;
+}
+.calculator, .history { min-width: 0 }
+.screen {
+  container-type: inline-size; isolation: isolate; overflow: hidden; position: relative;
+  display: grid; align-items: center; height: 144px; border-radius: 19px; margin-bottom: 20px;
+  background: radial-gradient(ellipse at 19% 65%,var(--horizon),transparent 60%),var(--screen);
+  box-shadow: inset 0 2px 6px #03020b40,0 0 0 1px var(--edge);
+}
+.landscape { position: absolute; width: 100%; height: 100%; z-index: -1; mask-image: linear-gradient(to right,black 27%,transparent 74%) }
+.readout { padding: 0 6cqw; text-align: right; font-variant-numeric: tabular-nums; color: var(--screen-ink); text-shadow: 0 1px 6px var(--screen); min-width: 0 }
+#caption { min-height: 1.5em; font-size: clamp(14px,4cqw,18px); line-height: 1.25; opacity: .87; overflow-wrap: anywhere }
+#result { font-weight: 500; display: block; font-size: min(65px,calc(130cqw / var(--digits,8))); letter-spacing: -.04em; line-height: 1.14; overflow-wrap: anywhere }
+.keys { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px }
+.keys button {
+  display: grid; place-items: center; min-width: 0; height: clamp(55px,8.6svh,70px);
+  background: var(--key); font-size: 26px; font-weight: 550; border-radius: 15px;
+  box-shadow: inset 0 1px 0 #ffffff17,0 3px 0 #07031352,0 5px 6px #07031317;
+}
+.keys .function { background: var(--utility); color: var(--ink); font-size: 24px }
+.keys [data-key=AC] { font-size: 19px; letter-spacing: .03em; font-weight: 650 }
+.keys [data-key="0"] { grid-column: span 2 }
+.keys .operator { background: var(--op); color: var(--operator-ink); font-size: 31px; font-weight: 500 }
+.keys .pending { box-shadow: inset 0 0 0 2px var(--accent) }
+.keys [data-key="="] { background: var(--equal); color: var(--equal-ink); font-size: 32px }
+.keys button:hover { filter: brightness(1.09) }
+.keys button:active, .keys .pressed { transform: translateY(2px); box-shadow: inset 0 2px 5px #0003 }
+.history { display: flex; flex-direction: column; position: relative; padding: 12px 22px 0; background: var(--panel); border-radius: 20px; border: 1px solid var(--edge) }
+.bar { padding-bottom: 10px; border-bottom: 1px solid var(--edge) }
+h2 { font-size: 18px; gap: 10px; letter-spacing: -.04em }
+h2 svg { color: var(--accent) }
+#clear { padding: 10px 0 10px 12px; color: var(--accent); font-size: 14px }
+#clear:disabled { cursor: default; color: var(--muted); opacity: .65 }
+#clear:enabled:hover { text-decoration: underline }
+.empty { margin: auto; color: var(--muted); display: grid; justify-items: center; gap: 6px; font-size: 14px; text-align: center; padding-bottom: 15% }
+.empty strong { font-weight: 620; font-size: 17px; color: var(--ink) }
+.empty svg[viewBox] { width: 96px; margin-bottom: 10px }
+#tape { list-style: none; padding: 0 6px; margin: 0 -6px; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin }
+#tape:empty, #tape:empty ~ #reuse, #tape:not(:empty) + .empty { display: none }
+#tape li { border-bottom: 1px solid var(--edge) }
+#tape button { padding: 14px 5px; width: 100%; color: var(--muted); font-size: 15px; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+#tape button:focus-visible { outline-offset: -3px }
+#tape strong { display: block; font-weight: 550; color: var(--ink); font-size: 24px }
+#tape button:hover strong { color: var(--accent) }
+#reuse { font-size: 13px; color: var(--muted); margin: 0; padding: 14px 0 }
+@media(max-width: 720px) {
+  body { place-items: start center; padding: 20px 12px }
+  main { max-width: 442px }
+  header { margin: 0 3px 16px }
+  h1 { font-size: 23px; gap: 6px }
+  h1 span { display: none }
+  h1 svg { width: 28px }
+  select { font-size: 13px; padding: 0 28px 0 35px }
+  .theme i { left: 11px; width: 16px; height: 16px }
+  .instrument { grid-template-columns: 1fr; gap: 18px; padding: 14px; border-radius: 24px }
+  .screen { height: clamp(104px,30vw,135px); margin-bottom: 15px }
+  .keys { gap: 10px }
+  .keys button { height: clamp(48px,7.9svh,65px); font-size: 23px; border-radius: 13px }
+  .history { min-height: 126px; padding: 4px 16px 0 }
+  .bar { padding-bottom: 3px }
+  .empty { padding: 18px 0 }
+  .empty strong, .empty svg { display: none }
+  #tape { flex: auto; max-height: 270px }
+}
+@media (max-width: 355px) {
+  body { padding-inline: 8px }
+  select { max-width: 148px; padding-left: 10px }
+  .theme i { display: none }
+}

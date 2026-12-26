@@ -1,0 +1,11 @@
+__pycache__/
+lab/node_modules/
+
+# Local task database, journals and backups
+/.magic/
+
+*.egg-info/
+build/
+dist/
+*.sqlite3
+*.sqlite3-*
